@@ -6,7 +6,7 @@
   "main": "index.cjs",
   "license": "UNLICENSED",
   "dependencies": {
-    "minimatch-modern": "npm:minimatch@^11.0.1"
+    "minimatch-modern": "npm:minimatch@^11.0.8"
   },
   "types": "index.d.ts"
 }

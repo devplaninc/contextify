@@ -12,7 +12,7 @@
     "@types/uuid": "^10.0.0",
     "form-data": "^4.0.6",
     "uuid": "^11.1.1",
-    "fast-xml-parser": "^5.7.0",
+    "fast-xml-parser": "^5.12.1",
     "deepmerge": "file:vendor/deepmerge",
     "minimatch": "file:vendor/minimatch-compat"
   },
@@ -20,7 +20,7 @@
     "handlebars": "^4.7.10",
     "file-type": "21.3.3",
     "@tootallnate/once": "3.0.1",
-    "fast-xml-parser": "^5.7.0",
+    "fast-xml-parser": "^5.12.1",
     "path-to-regexp": "^8.4.0",
     "fast-xml-builder": "^1.1.7",
     "js-cookie": "^3.0.7",
@@ -66,7 +66,8 @@
     "deepmerge": "$deepmerge",
     "minimatch": "$minimatch",
     "test-exclude": "^8.0.0",
-    "glob": "^14.0.2"
+    "glob": "^14.0.6",
+    "cross-spawn": "^7.1.0"
   },
   "scripts": {
     "test:dependency-security": "node --test scripts/tests/*.test.cjs"

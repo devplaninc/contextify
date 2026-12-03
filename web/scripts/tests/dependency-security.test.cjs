@@ -57,8 +57,7 @@ test('deepmerge retains merge options and all consumers resolve the patch', () =
 test('minimatch bounds globparts amplification and large-set deduplication', () => {
   const { Minimatch } = require('minimatch');
   const pattern = Array(30).fill('**/../a/b').join('/');
-  const bounded = new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 });
-  assert.ok(bounded.globParts.length <= 64);
+  assert.throws(() => new Minimatch(pattern, { optimizationLevel: 2, braceExpandMax: 64 }), RangeError);
   const large = new Minimatch('{x,*}/{0..999}', { optimizationLevel: 2 });
   assert.equal(large.match('x/5'), true);
   assert.equal(large.match('y/999'), true);
@@ -78,19 +77,18 @@ test('legacy callable exports use the patched minimatch implementation', () => {
   assert.deepEqual(['src/a.ts', 'src/b.js'].filter(legacy.filter('**/*.ts')), ['src/a.ts']);
   assert.deepEqual(legacy.match(['src/a.ts', 'src/b.js'], '**/*.ts'), ['src/a.ts']);
   assert.equal(new legacy.Minimatch('src/**').match('src/index.ts'), true);
-  const matcher = new legacy.Minimatch(Array(30).fill('**/../a/b').join('/'), { optimizationLevel: 2, braceExpandMax: 64 });
-  assert.ok(matcher.globParts.length <= 64);
+  assert.throws(() => new legacy.Minimatch(Array(30).fill('**/../a/b').join('/'), { optimizationLevel: 2, braceExpandMax: 64 }), RangeError);
   const semver = require('semver');
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path.endsWith('/minimatch')) {
       if (entry.name === '@devplaninc/minimatch-compat') {
         assert.equal(entry.resolved, 'file:vendor/minimatch-compat');
       } else {
-        assert.ok(semver.gte(entry.version, '11.0.1'), path);
+        assert.ok(semver.gte(entry.version, '11.0.8'), path);
       }
     }
-    if (entry.name === 'minimatch') assert.ok(semver.gte(entry.version, '11.0.1'), path);
-    if (path.endsWith('/glob')) assert.ok(semver.gte(entry.version, '14.0.2'), path);
+    if (entry.name === 'minimatch') assert.ok(semver.gte(entry.version, '11.0.8'), path);
+    if (path.endsWith('/glob')) assert.ok(semver.gte(entry.version, '14.0.6'), path);
   }
 });
 
@@ -126,3 +124,9 @@ test('minimatch supports ESM named imports alongside callable CommonJS', async (
   assert.equal(imported.Minimatch, modern.Minimatch);
 });
 
+test('glob rejects amplified ignore patterns at the same limit as search patterns', () => {
+  const { globSync } = require('glob');
+  const payload = Array.from({ length: 14 }, (_, i) => `**/../x${i}/y${i}`).join('/');
+  assert.throws(() => globSync(payload, { cwd: __dirname }), RangeError);
+  assert.throws(() => globSync('*', { cwd: __dirname, ignore: [payload] }), RangeError);
+});
