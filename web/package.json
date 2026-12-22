@@ -57,7 +57,7 @@
     "ip-address": "^10.7.2",
     "source-map-js": "^1.2.2",
     "@tailwindcss/typography": {
-      "postcss-selector-parser": "^7.1.6"
+      "postcss-selector-parser": "^7.1.8"
     },
     "micromark-extension-math": {
       "katex": "^0.18.2"
@@ -67,7 +67,8 @@
     "minimatch": "$minimatch",
     "test-exclude": "^8.0.0",
     "glob": "^14.0.6",
-    "cross-spawn": "^7.1.0"
+    "cross-spawn": "^7.1.0",
+    "postcss-selector-parser": "^7.1.8"
   },
   "scripts": {
     "test:dependency-security": "node --test scripts/tests/*.test.cjs"
