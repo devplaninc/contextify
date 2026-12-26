@@ -46,6 +46,9 @@ dependencies = [
     "cryptography>=50.0.0,<51.0.0",
     "python-multipart>=0.0.31",
     # Security floors for transitive deps
+    # HTTPX2 fixes decompression amplification, header injection, and SOCKS TLS bypass.
+    "httpx2>=2.18.2,<3.0.0",
+    "httpcore2>=2.18.2,<3.0.0",
     "dnspython>=2.9.2,<3.0.0",
     "certifi>=2026.10.19",
     "opentelemetry-api>=1.45.2,<2.0.0",
@@ -62,7 +65,7 @@ dependencies = [
     # See docs/orjson-migration.md for the temporary meteorjson replacement.
     "langsmith>=0.16.11,<0.17.0",
     "langchain-classic>=1.0.7,<2.0.0",
-    "ujson>=5.13.0,<6.0.0",
+    "ujson>=6.0.0,<7.0.0",
     # GHSA-8pqf-f4m5-798g: first published build with upstream IMAP ReDoS fix.
     # Replace this release-candidate pin with the stable release when available.
     "twisted==26.10.0rc1",
