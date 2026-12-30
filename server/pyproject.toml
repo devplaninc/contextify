@@ -46,6 +46,8 @@ dependencies = [
     "cryptography>=50.0.0,<51.0.0",
     "python-multipart>=0.0.31",
     # Security floors for transitive deps
+    # PyArrow 26.0.1 includes the patched Brotli decoder (GHSA-9v8h-qqgm-4m35).
+    "pyarrow>=26.0.1,<27.0.0",
     # HTTPX2 fixes decompression amplification, header injection, and SOCKS TLS bypass.
     "httpx2>=2.18.2,<3.0.0",
     "httpcore2>=2.18.2,<3.0.0",
