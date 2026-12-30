@@ -84,10 +84,10 @@ test('legacy callable exports use the patched minimatch implementation', () => {
       if (entry.name === '@devplaninc/minimatch-compat') {
         assert.equal(entry.resolved, 'file:vendor/minimatch-compat');
       } else {
-        assert.ok(semver.gte(entry.version, '11.0.8'), path);
+        assert.ok(semver.gte(entry.version, '11.0.25'), path);
       }
     }
-    if (entry.name === 'minimatch') assert.ok(semver.gte(entry.version, '11.0.8'), path);
+    if (entry.name === 'minimatch') assert.ok(semver.gte(entry.version, '11.0.25'), path);
     if (path.endsWith('/glob')) assert.ok(semver.gte(entry.version, '14.0.6'), path);
   }
 });
